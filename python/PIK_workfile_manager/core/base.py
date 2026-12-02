@@ -9,8 +9,7 @@ from rez_production_context.contexts import Asset, Shot
 from PIK_path_manager import ProductionPath
 
 from PIK_workfile_manager.core.constants import DEFAULT_FILENAME
-
-from python.PIK_workfile_manager.validations import valid_scene_name
+from PIK_workfile_manager.validations import valid_scene_name
 
 
 class BaseCore(QObject):
