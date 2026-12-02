@@ -34,6 +34,9 @@ def launch_saver():
 
 ```
 
+## Piktura deployment
+Known issue : `rez mv` will not take all variants.
+
 ## TO DOs
 tests
 

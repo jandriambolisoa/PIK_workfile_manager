@@ -1,4 +1,6 @@
 import os
+from PySide6.QtCore import QRegularExpression
+from PySide6.QtGui import QRegularExpressionValidator
 from PySide6.QtWidgets import QMainWindow, QMessageBox
 
 from PySide6 import QtGui, QtCore, QtWidgets
@@ -299,6 +301,10 @@ class BaseSaveWindow(QMainWindow):
 
         self.scene_label = QtWidgets.QLabel("Scene name :")
         self.scene_input = QtWidgets.QLineEdit()
+        self.scene_input_validator = QRegularExpressionValidator(
+            QRegularExpression(r"[a-zA-Z0-9]+")
+        )
+        self.scene_input.setValidator(self.scene_input_validator)
         self.scene_input.setPlaceholderText("Enter a scene name...")
         self.scene_input.setMaxLength(MAX_SCENE_NAME_LENGTH)
         self.scene_input.setText(DEFAULT_FILENAME)

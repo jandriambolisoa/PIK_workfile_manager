@@ -1,6 +1,6 @@
 name = "PIK_workfile_manager"
 
-version = "0.1.1"
+version = "0.1.2"
 
 authors = [
     "Jeremy Andriambolisoa",
@@ -24,6 +24,8 @@ uuid = "piktura.workfile_manager"
 build_command = 'python {root}/build.py {install}'
 
 def commands():
+    from pathlib import Path
+
     env.PYTHONPATH.append("{root}/python")
 
     if "maya" in resolve:
@@ -31,5 +33,5 @@ def commands():
         env.PYTHONPATH.append("{root}/maya/python/PIK_workfile_manager_maya")
 
     if "houdini" in resolve:
-        env.PYTHONPATH.append("{root}/houdini/python")
-        env.HOUDINI_PACKAGE_DIR.append("{root}/houdini/packages")
+        env.PYTHONPATH.append(Path(f"{root}/houdini/python").resolve().as_posix())
+        env.HOUDINI_PACKAGE_DIR.append(Path(f"{root}/houdini/packages").resolve().as_posix())
