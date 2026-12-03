@@ -277,6 +277,6 @@ class BaseCore(QObject):
         else:
             valid_scene_name(match.group(1))
 
-        filepath.mkdir(parents=True, exist_ok=True)
+        filepath.parent.mkdir(parents=True, exist_ok=True)
 
         return filepath
