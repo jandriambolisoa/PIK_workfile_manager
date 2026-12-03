@@ -16,7 +16,7 @@ def valid_scene_name(scene_name: str) -> str:
     Raises:
         ValueError: If the scene name contains invalid characters.
     """
-    if bool(re.fullmatch(r"[A-Za-z_]+", scene_name)):
+    if bool(re.fullmatch(r"[A-Za-z0-9_]+", scene_name)):
         return scene_name
     else:
         raise ValueError(f"Invalid scene name: {scene_name}")

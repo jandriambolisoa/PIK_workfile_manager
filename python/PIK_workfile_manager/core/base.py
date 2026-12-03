@@ -271,12 +271,12 @@ class BaseCore(QObject):
             raise ValueError(f"Invalid file type: {filepath}")
 
         filename = str(filepath.name)
-        match = re.match(rf"[a-zA-Z]+_[a-zA-Z]+_(.+?)_v[0-9]+\.[a-zA-Z:{self.extension}]+", filename)
+        match = re.match(rf"[a-zA-Z_]+_(.+?)_v[0-9]+\.[a-zA-Z:{self.extension}]+", filename)
         if not match:
             raise ValueError(f"Invalid scene name: {filename}")
         else:
             valid_scene_name(match.group(1))
 
-        filepath.mkdir(parents=True, exist_ok=True)
+        filepath.parent.mkdir(parents=True, exist_ok=True)
 
         return filepath
