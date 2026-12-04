@@ -22,7 +22,7 @@ HOUDINI_PROJECT_FOLDERS = (
 class HoudiniCore(BaseCore):
 
     def __init__(self):
-        super().__init__("houdini", "hip")
+        super().__init__("houdini", "hipnc")
 
     @staticmethod
     def get_houdini_project_root(path: Path) -> Path:
