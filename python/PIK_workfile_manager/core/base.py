@@ -88,9 +88,28 @@ class BaseCore(QObject):
         for file in all_files:
             if not file.is_file():
                 continue
-            match = re.match(rf"[a-zA-Z]+_[a-zA-Z]+_(.+?)_v[0-9]+\.[a-zA-Z:{self.extension}]+", str(file.name))
-            if match:
-                self.scenes[match.group(1)].append(file)
+            scene_name = self._get_scene_name(file.name)
+            if scene_name:
+                self.scenes[scene_name].append(file)
+
+    def _get_scene_name(self, filename: str):
+        """
+        Extract the scene name from a workfile name.
+
+        Example: ``lighting_SQ0020_SH0020_my_scene_v001.hipnc`` -> ``my_scene``
+
+        Args:
+            filename: Workfile name.
+
+        Returns:
+            The scene name, or None if the file is not a workfile of the current context.
+        """
+        # The prefix comes from the default workfile name, e.g. "lighting_SQ0020_SH0020"
+        default_name = self.generate_save_workfile_filepath().name
+        prefix = default_name.split(f"_{DEFAULT_FILENAME}_v001")[0]
+
+        match = re.match(rf"{prefix}_(.+)_v[0-9]+\.{self.extension}$", filename)
+        return match.group(1) if match else None
 
 
     def _next_version(self, scene_name: str = DEFAULT_FILENAME) -> Path:
@@ -271,11 +290,11 @@ class BaseCore(QObject):
             raise ValueError(f"Invalid file type: {filepath}")
 
         filename = str(filepath.name)
-        match = re.match(rf"[a-zA-Z_]+_(.+?)_v[0-9]+\.[a-zA-Z:{self.extension}]+", filename)
-        if not match:
+        scene_name = self._get_scene_name(filename)
+        if not scene_name:
             raise ValueError(f"Invalid scene name: {filename}")
         else:
-            valid_scene_name(match.group(1))
+            valid_scene_name(scene_name)
 
         filepath.parent.mkdir(parents=True, exist_ok=True)
 
